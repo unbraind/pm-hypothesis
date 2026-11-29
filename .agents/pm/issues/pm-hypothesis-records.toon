@@ -7,7 +7,7 @@ status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-hypothesis#5","github_author:unbraind"
 created_at: "2026-10-25T09:17:25Z"
-updated_at: "2026-11-08T10:33:36.608Z"
+updated_at: "2026-11-29T12:04:07.288Z"
 closed_at: "2026-10-26T17:10:29Z"
 completed_at: "2026-10-26T17:10:29Z"
 author: codex-agent
@@ -16,10 +16,11 @@ parent: pm-hypothesis-build
 resolution: "Merged PR #1 at bdd93506b7dc3f1e4d93ca27af01bc60c375c25e; inspected src/store.ts and ran NPM_CONFIG_USERCONFIG=/dev/null node --test --test-concurrency=2 test/gitless.test.ts test/hypothesis.test.ts on main. Native Question/Test records, linked hypotheses, registered schema, provenance and non-git SDK storage."
 expected_result: "Native Question investigations, linked hypotheses and Test facts with provenance and registered schema; SDK-only storage without git."
 actual_result: "Native Question/Test records, linked hypotheses, registered schema, provenance and non-git SDK storage."
-comments[18]{created_at,author,text}:
+comments[19]{created_at,author,text}:
   "2026-10-25T08:18:39.486Z",codex-agent,"Implemented registered hypothesis_state and immutable hypothesis_record fields, SDK-registered Question/Test types, native parent links and audit comments. Minimal SDK trackers omit Question/Test, so open registers them explicitly. Reads certify native record discovery and load the complete atomic owner."
   "2026-10-25T08:38:15.849Z",codex-agent,"Cross-investigation regression was red against the implementation commit: the global SDK unique-key guard conflated equal source payloads. Source envelopes now include their native id and owner, so identical titles with different operation identities, equal explanations and equal facts stay independent. The dedicated real-tracker scenario is green; no prior records or histories were rewritten."
   "2026-10-25T15:07:25.299Z",codex-agent,"Acquisition options are copied before async boundaries, and Store owns a copy of workspace/author/revision options. A record-written callback changing the caller evidence, time and actor cannot change the payload admitted from that source. The real SDK regression compares admitted provenance against the native source envelope. Reverting the acquisition snapshot fails this assertion."
+  "2026-10-25T15:32:36Z",unbraind,"Verified source follow-through at PR #1 head `14b01509251de3e617bfabaee61d81d57747ef45` (Node 24.22.1, exact cached SDK 2026.10.24, TypeScript 7.0.2, TOON 4.4.0): the original reproduction in this issue now passes. `nextRequest` returns the original `<500ms`, and passing it unchanged to `observe` leaves the selected hypothesis viable and the alternative eliminated.\n\nThe revision moves escaping to the transport boundary and preserves reusable SDK keys/values. Independent isolated checks also pass:\n- Source typecheck and build.\n- 9/9 sequential workflow/restoration/round-trip tests, including 64 seeded key cases across TOON and JSON plus native CLI control-byte transport.\n- 4/4 native-command/property tests, including 100 seeded derivation sets.\n\nThese are tests of the pinned PR source in disposable synthetic trackers, not evidence of a merge or npm publication. No dependencies or original checkout were changed. Full release/coverage and concurrent-writer certification are not claimed; issue #6 is a separate remaining initialization-retry problem.\n\n<!-- pm-github:comment:6399567705 -->"
   "2026-10-25T20:35:33.688Z",codex-agent,"Every public decision read now obtains an SDK owner/source snapshot and validates native type, parent, immutable payload schema, provenance and withdrawal/closure. Invalid observations cannot witness elimination, invalid hypotheses are explicit matrix rows and excluded from next requests, and active invalid sources refuse conclusion. Resume and show expose validity issues and invalidate historical conclusions whose sources no longer hold. No read repairs or rewrites native records."
   "2026-10-25T21:29:17.963Z",codex-agent,"Behavioral revert proof: npm run test:revert passed all 12 negative proofs in a disposable source copy. Reinstating create-before-validate makes the combined owner/source edit at record-read leave a fresh Test/history and fail durable byte equality. Bypassing current native source validation makes edited admitted provenance allow conclusion and fail the fixed case. Restoring owner retries that refresh captured sources fails the existing invocation-CAS regression. Each proof changes implementation only, requires a failing targeted regression, restores exact source bytes and removes its scratch copy. The two round-3 cases also failed on the prior committed implementation and pass with this change. Other retained proofs cover contradiction, withdrawal, survivor acknowledgment, discrimination, budgets, expected revisions, authoritative source reads, identity round trips and conclusion restoration."
   "2026-10-25T21:33:21.912Z",codex-agent,"Recorded targeted execution through pm test --run --only-last passes 15/15 tests, zero failures or skips: both fixed review cases plus all current source-schema, provenance, type, parent, withdrawal, closure, deletion, identity-alias, replay, owner-first interruption, history-absence, workspace-contention, omission and conclusion-validity cases. Native host restoration tests pass 3/3 and return invalid support, historical conclusions and the actual next request from each advertised show command. The 100-sample elimination-equivalence property now persists real native source records instead of dangling owner-only fixtures. Existing native SDK crash/interleaving suites pass 118/118."
@@ -122,7 +123,7 @@ github_closed_at: "2026-10-26T17:10:29Z"
 github_created_at: "2026-10-25T09:17:25Z"
 github_link_only: false
 github_number: 5
-github_release: ""
+github_release: v2026.11.19
 github_state: closed
 github_state_reason: completed
 github_updated_at: "2026-10-26T17:10:29Z"

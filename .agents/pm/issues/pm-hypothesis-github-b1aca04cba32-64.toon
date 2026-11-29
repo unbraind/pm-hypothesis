@@ -1,0 +1,21 @@
+id: pm-hypothesis-github-b1aca04cba32-64
+title: Coordinate Bash-free routing tests with the Brand and Glossary CI owners
+description: "GH issue #64: https://github.com/unbraind/pm-hypothesis/issues/64 · author @unbraind · created 2026-11-29T11:49:30Z · updated 2026-11-29T11:49:50Z"
+type: Issue
+status: open
+priority: 2
+tags[2]: "gh:unbraind/pm-hypothesis#64","github_author:unbraind"
+created_at: "2026-11-29T11:49:30Z"
+updated_at: "2026-11-29T12:04:07.090Z"
+author: pm-github
+github_close_reason: ""
+github_closed_at: ""
+github_created_at: "2026-11-29T11:49:30Z"
+github_link_only: false
+github_number: 64
+github_release: ""
+github_state: open
+github_state_reason: unspecified
+github_updated_at: "2026-11-29T11:49:50Z"
+github_url: "https://github.com/unbraind/pm-hypothesis/issues/64"
+body: "The ordinary Node test in each package invokes Bash to evaluate the workflow’s actual path classifier. With Node 24.19.0 on Linux, the routing test passed with Bash and failed with an empty PATH (`null !== 0`). The test body and workflow case block matched the ones reproduced in pm-hypothesis#37.\n\n| Package | Verified source | Existing CI owner context |\n| --- | --- | --- |\n| pm-brand | [routing test at fb4d7c1](https://github.com/unbraind/pm-brand/blob/fb4d7c12849658bb28578b892c9b765d341c5c37/test/ci-template.test.ts) | [CI template PR](https://github.com/unbraind/pm-brand/pull/52) |\n| pm-glossary | [routing test at 424138f](https://github.com/unbraind/pm-glossary/blob/424138f4d3ed04497ada5ffd2bfee937a9957668/test/ci-template.test.ts) | [CI template PR](https://github.com/unbraind/pm-glossary/pull/23) |\n\nFor each package, preserve all positive and negative paths, report an explicit local skip when Bash is unavailable, and require real Bash execution in Linux CI. Verify each package with Bash and on a Bash-free PATH. This issue tracks coordination with both packages’ CI owners.\n\n\n---\n\n### GitHub comments (1)\n\n> **@coderabbitai[bot]** (2026-11-29T11:49:50Z)\n>\n> <!-- coderabbit-ai-generated:v1 -->\n> \n> <!-- This is an auto-generated issue plan by CodeRabbit -->\n> \n> <details>\n> <summary>⚠️ Possible Duplicate Issue(s)</summary>\n> <dl>\n> <dd>\n> <br>\n> \n> - https://github.com/unbraind/pm-hypothesis/issues/37\n> </dd>\n> </dl>\n> </details>\n> \n> ---\n> <details>\n> <summary>📝 Issue Planner</summary>\n> <dl>\n> <dd>\n> <br>\n> \n> <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>\n> \n> - [ ] <!-- {\"checkboxId\":\"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9\"} --> Create Plan\n> </dd>\n> </dl>\n> </details>\n> \n> \n> ---\n> <details>\n> <summary> 🧪 Issue enrichment is currently in open beta.</summary>\n> <dl>\n> <dd>\n> <br>\n> \n> \n> You can configure auto-planning by selecting labels in the issue_enrichment configuration.\n> \n> To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`:\n> ```yaml\n> issue_enrichment:\n>   auto_enrich:\n>     enabled: false\n> ```\n> </dd>\n> </dl>\n> </details>\n> \n> 💬 Have feedback or questions? Drop into our [discord](https://discord.gg/coderabbit)!"
