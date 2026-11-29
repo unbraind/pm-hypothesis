@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { matrix, resumePacket, conclude, observe } from '../index.ts';
 import { operand, wire } from '../src/core.ts';
+import { shellTestOptions } from './support/shell.ts';
 import { incident, environment, extension } from './helpers.ts';
 
 /** Execute the exact advertised restore shape through the real native host. */
@@ -27,10 +28,14 @@ test('every advertised matrix/resume restore command returns the omitted rows an
   await observe(f.investigation, 'install', 'passed', f.options);
 });
 
-test('shell recovery quoting and control-byte transport preserve exact scalar content', () => {
-  const value = "<x>'\n\u009b\u001b[0m";
+const value = "<x>'\n\u009b\u001b[0m";
+
+test('shell recovery quoting preserves exact scalar content', shellTestOptions('sh'), () => {
   const output = spawnSync('sh', ['-c', `printf %s ${operand(value)}`], { encoding: 'utf8' });
   assert.equal(output.status, 0, output.stderr); assert.equal(output.stdout, value);
+});
+
+test('JSON and TOON transport preserve exact scalar content', () => {
   assert.equal(JSON.parse(wire({ value }, 'json')).value, value);
   // Dynamic keys and ordinary quoted display strings are retained by the codec.
   const record = { ['key\u009b']: 'normal', ['key\u009b\n']: '\u007f\n' };

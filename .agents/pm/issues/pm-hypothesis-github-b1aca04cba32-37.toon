@@ -1,0 +1,39 @@
+id: pm-hypothesis-github-b1aca04cba32-37
+title: Keep the ordinary Node test suite runnable without Bash on PATH
+description: "GH issue #37: https://github.com/unbraind/pm-hypothesis/issues/37 · author @unbraind · created 2026-11-16T10:50:52Z · updated 2026-11-16T10:51:13Z"
+type: Issue
+status: open
+priority: 2
+tags[2]: "gh:unbraind/pm-hypothesis#37","github_author:unbraind"
+created_at: "2026-11-16T10:50:52Z"
+updated_at: "2026-11-29T11:54:11.815Z"
+author: pm-github
+comments[4]{created_at,author,text}:
+  "2026-11-29T11:48:55.562Z",codex-agent,"Base 3051133, Node 24.19.0: ci-template passed 4/4 with Bash and 3/4 with an empty PATH (routing got null process status). The README archive-install examples and restoration quoting also failed without sh. Preserve all 47 routing paths, keep JSON and TOON assertions portable, use explicit shell skip reasons, and require real Bash routing in the Ubuntu PR matrix."
+  "2026-11-29T11:51:01.236Z",codex-agent,"Verified the same matcher on Brand fb4d7c1 and Glossary 424138f: each passed with Bash, failed without it, and used the identical routing corpus and case block. CI-owner coordination is tracked in https://github.com/unbraind/pm-hypothesis/issues/64."
+  "2026-11-29T11:52:40.189Z",codex-agent,"Twelve independent mutations of the fixed code in a disposable copy each failed the targeted regression (exit 1): removed each of the three local fallback guards; incorrectly coupled JSON/TOON to sh; removed the interpreter-specific skip reason; allowed required Bash to skip; made the routing step conditional; removed PR strictness; removed deep strictness; and misrouted executable docs, tracker extensions, or cheap paths. Restored runs: Bash 5/5, Bash-free 4 passed and 1 named skip, Node 22.23.4 and 26.13.0 portability plus CI contracts each 7/7. The actual Bash case matched all 40 code and seven cheap inputs, including a newline filename."
+  "2026-11-29T11:54:09.358Z",codex-agent,"Pinned pm ran six targeted and referencing Node files: 66 passed, zero skipped. With normal tools and sh but no Bash on PATH, five affected files had 23 passed and one explicit Bash skip. Typecheck, lint, build, identity/privacy (zero violations), duplication (zero clone pairs), and docstrings (74 declarations) passed. Clean-home strict tracker health passed with three existing lifecycle advisories. The developer home alone exposed a pm-github extension host-version skew (2026.11.27 vs package host 2026.11.24). Evidence is from Linux, including constrained PATH runs."
+files[8]{path,scope}:
+  .github/workflows/ci-deep.yml,project
+  .github/workflows/ci.yml,project
+  test/ci-template.test.ts,project
+  test/prepare-merge-driver.test.ts,project
+  test/readme.test.ts,project
+  test/restoration.test.ts,project
+  test/shell-portability.test.ts,project
+  test/support/shell.ts,project
+tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
+  node --test --test-concurrency=2 test/ci-template.test.ts test/readme.test.ts test/restoration.test.ts test/prepare-merge-driver.test.ts test/shell-portability.test.ts test/tooling.test.ts,project,codex-agent,"2026-11-29T11:51:46.060Z",local_mutation,fix/node-suite-without-bash
+docs[1]{path,scope}:
+  docs/ci-tiers.md,project
+github_close_reason: ""
+github_closed_at: ""
+github_created_at: "2026-11-16T10:50:52Z"
+github_link_only: false
+github_number: 37
+github_release: ""
+github_state: open
+github_state_reason: unspecified
+github_updated_at: "2026-11-16T10:51:13Z"
+github_url: "https://github.com/unbraind/pm-hypothesis/issues/37"
+body: "## Reproduced on merged default-branch artifacts\nThe new `test/ci-template.test.ts` runs the Bash case-matcher directly with `spawnSync('bash', ...)` from the ordinary Node test glob. It is reasonable to test actual shell semantics in the Linux CI contract, but the normal package test suite also runs that test on hosts with no Bash. On Node 24.22.1/YAML 2.9.1, using exact source archives, the test file passes **4/4** with Bash and **3/4** with the absolute Node executable on a Bash-free PATH. The routing case fails at the process status check (`null !== 0`) before exercising any paths.\n\n- PM Hypothesis [#36](https://github.com/unbraind/pm-hypothesis/pull/36), merge `6b3f5fbfb5283f54b640def0508469a5ab808168` and [its existing CI tracker item](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/tasks/pm-hypothesis-ci-v2.toon)\n- PM Brand [#52](https://github.com/unbraind/pm-brand/pull/52), merge `d44b1129f12501e3d2f0dbee5fb69eb186218bb6`\n- PM Glossary [#23](https://github.com/unbraind/pm-glossary/pull/23), merge `b7a16fe25e4e3881c112b5ebad1d23f385b62100`\n\n## Acceptance\nKeep all current positive and negative routing cases, including nested executable docs, extension manifests and newline filenames. Either run the Bash-specific assertion under an explicit required Linux workflow step (ordinary Node test stays portable) or provide a portable oracle while retaining an actual shell assertion in CI. Check on a Bash-free PATH and with Bash, and coordinate the equivalent change for Brand and Glossary through the existing CI owners. Do not skip the CI routing check on its supported runner. The [earlier Jev thread](https://github.com/unbraind/pm-jev/pull/119#discussion_r4579876296) covered a Node-only JSON check and has a separate fix; this one tests real shell routing. This is a developer test-suite issue reproduced on Linux with constrained PATH, not a Windows run or a shipped runtime defect."

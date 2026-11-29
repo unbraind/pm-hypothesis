@@ -16,6 +16,7 @@ jobs:
     runs-on: ${{ vars.PM_LOCAL_DEEP != 'off' && fromJSON('["self-hosted","pm-local"]') || 'ubuntu-latest' }}
     timeout-minutes: 120
     env:
+      PM_REQUIRE_TEST_SHELLS: '1'
       PM_TEST_DEPTH: full
       PM_TEST_TIME_SCALE: 3
     strategy:
