@@ -2,9 +2,13 @@
 
 ## 2026.11.29 - 2026-11-29
 
+### Closed
+
+- Closed: Daily gated issue sync is failing ([pm-hypothesis-github-b1aca04cba32-61](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/issues/pm-hypothesis-github-b1aca04cba32-61.toon))
+
 ### Dependencies
 
-- Bump the codeql-action group with 2 updates
+- Bump the codeql-action group with 2 updates ([#68](https://github.com/unbraind/pm-hypothesis/pull/68))
 
 ## 2026.11.26 - 2026-11-26
 
