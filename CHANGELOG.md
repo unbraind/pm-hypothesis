@@ -8,6 +8,7 @@
 
 ### Dependencies
 
+- Bump the pm-toolchain group with 3 updates
 - Bump the codeql-action group with 2 updates ([#68](https://github.com/unbraind/pm-hypothesis/pull/68))
 
 ## 2026.11.26 - 2026-11-26
