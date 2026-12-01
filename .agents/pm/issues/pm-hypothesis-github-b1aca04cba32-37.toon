@@ -6,8 +6,29 @@ status: open
 priority: 2
 tags[2]: "gh:unbraind/pm-hypothesis#37","github_author:unbraind"
 created_at: "2026-11-16T10:50:52Z"
-updated_at: "2026-11-29T12:04:06.832Z"
+updated_at: "2026-12-01T01:05:58.150Z"
 author: pm-github
+comments[5]{created_at,author,text}:
+  "2026-12-01T00:58:14.962Z",codex-agent,"Reproduced current main with Node 24.19.0: test/ci-template.test.ts passed 4 of 4 with Bash and failed the routing assertion (null !== 0) on an empty PATH after three passes. Existing PR #65 implements the fix. Its merge conflicts were limited to independently imported tracker items 37 and 64. Retained both canonical importer records from main and will reverify the code on the updated base. Brand and Glossary still invoke Bash in their ordinary test globs. Their CI owners can use existing issue #64 to preserve all routing paths, report a local missing-shell skip, and require Bash in Linux CI."
+  "2026-12-01T01:03:09.824Z",codex-agent,"Validation on the merged code: build, typecheck and lint passed. The pinned pm test command ran the six named affected and referencing files with strict shell requirements (66 passed, zero skipped or failed). A PATH limited to Node, Git and sh ran five affected files (23 passed, one explicit Bash skip, zero failures). All 40 positive and seven negative routing paths remain. The README npm and Bun examples and independent JSON and TOON assertions ran without Bash."
+  "2026-12-01T01:03:19.229Z",codex-agent,"Revert proof in an isolated copy: reverted each of the Bash, README sh and restoration sh guards separately and observed the matching portability failure; recoupled JSON and TOON to sh and observed the transport-control failure. Allowing required Bash to skip, deleting or conditioning the PR step, and removing the deep strictness setting each failed its contract. Misrouting nested executable docs, extension manifests, a newline filename, or ordinary tracker data separately failed the real Bash matcher. All twelve mutations exited 1. The passing fixed-code runs used the unchanged isolated-worktree sources."
+  "2026-12-01T01:03:58.143Z",codex-agent,"Clean-home pinned pm health passed with three existing lifecycle advisories and no history drift. The regular home picked up a pm-github host-version skew (2026.11.24 versus 2026.11.30); the clean HOME run verified the repository contract with the pinned CLI. Full npm and Bun release gates and coverage remain in CI. The existing PR will receive a fast-forward update and exact-head checks will be observed for up to 30 minutes at https://github.com/unbraind/pm-hypothesis/pull/65/checks."
+  "2026-12-01T01:05:49.427Z",codex-agent,"Changelog regeneration added the published dependency update link for PR #73. The named automation-changelog test file passed 2 of 2 through the pinned CLI in a clean HOME, with no skips or failures."
+files[8]{path,scope}:
+  .github/workflows/ci-deep.yml,project
+  .github/workflows/ci.yml,project
+  test/ci-template.test.ts,project
+  test/prepare-merge-driver.test.ts,project
+  test/readme.test.ts,project
+  test/restoration.test.ts,project
+  test/shell-portability.test.ts,project
+  test/support/shell.ts,project
+tests[2]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
+  PM_TELEMETRY_DISABLED=1 PM_SENTRY_DISABLED=1 PM_REQUIRE_TEST_SHELLS=1 node --test --test-concurrency=2 test/ci-template.test.ts test/prepare-merge-driver.test.ts test/readme.test.ts test/restoration.test.ts test/shell-portability.test.ts test/tooling.test.ts,project,codex-agent,"2026-12-01T01:00:42.250Z",local_mutation,fix/node-tests-without-bash
+  PM_TELEMETRY_DISABLED=1 PM_SENTRY_DISABLED=1 node --test --test-concurrency=2 test/automation-changelog.test.ts,project,codex-agent,"2026-12-01T01:05:01.891Z",local_mutation,fix/node-tests-without-bash
+docs[2]{path,scope}:
+  CHANGELOG.md,project
+  docs/ci-tiers.md,project
 github_close_reason: ""
 github_closed_at: ""
 github_created_at: "2026-11-16T10:50:52Z"

@@ -5,11 +5,13 @@ import type { SpawnSyncReturns } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { parseDocument } from 'yaml';
+import { shellTestOptions } from './support/shell.ts';
 
 interface Step {
   name?: string;
   uses?: string;
   if?: string;
+  'continue-on-error'?: boolean | string;
   run?: string;
   with?: Record<string, unknown>;
 }
@@ -48,6 +50,7 @@ test('deep matrix executes exactly one complete gate per job without cancelling 
   assert.equal(job.name, 'deep (${{ matrix.' + nodeKey + ' }}, ${{ matrix.package-manager }})');
   assert.match(job['runs-on'], /vars\.PM_LOCAL_DEEP != 'off'.*self-hosted.*pm-local.*ubuntu-latest/u);
   assert.equal(job['timeout-minutes'], 120);
+  assert.equal(job.env.PM_REQUIRE_TEST_SHELLS, '1');
   assert.equal(job.env.PM_TEST_DEPTH, 'full');
   assert.equal(job.env.PM_TEST_TIME_SCALE, 3);
   const gates = job.steps.filter(step => step.run?.includes('run release:check'));
@@ -63,7 +66,17 @@ test('deep matrix executes exactly one complete gate per job without cancelling 
   assert.ok(job.steps.some(step => step.run === 'bun --version'));
 });
 
-test('PR detector routes nested executable docs and tracker extensions to code', () => {
+test('Ubuntu requires the shell routing contract for every PR tier', () => {
+  const job = workflow('ci.yml').jobs.test;
+  assert.equal(job['runs-on'], 'ubuntu-latest');
+  assert.equal(job.env.PM_REQUIRE_TEST_SHELLS, '1');
+  const step = job.steps.find(step => step.run === 'node --test test/ci-template.test.ts');
+  assert.ok(step);
+  assert.equal(step.if, undefined);
+  assert.ok(!step['continue-on-error']);
+});
+
+test('PR detector routes nested executable docs and tracker extensions to code', shellTestOptions('bash'), () => {
   const jobs = Object.values(workflow('ci.yml').jobs);
   const detector = jobs.flatMap(job => job.steps).find(step => step.name === 'Detect code changes')?.run ?? '';
   const cases = detector.match(/case "\$path" in[\s\S]*?esac/u)?.[0];
@@ -74,6 +87,7 @@ test('PR detector routes nested executable docs and tracker extensions to code',
   const cheapPaths = ['.agents/pm/item.toon', '.agents/pm/history/item.jsonl', 'README.md', 'docs/guide.md', 'docs/nested/guide.txt', 'LICENSE', 'CHANGELOG.md'];
   for (const [expected, paths] of [['true', codePaths], ['false', cheapPaths]] as const) {
     const result: SpawnSyncReturns<string> = spawnSync('bash', ['-c', `for path do\ncode=false\n${cases}\nprintf '%s\\n' "$code"\ndone`, 'detector', ...paths], { encoding: 'utf8' });
+    assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
     assert.deepEqual(result.stdout.trim().split('\n'), paths.map(() => expected));
   }
