@@ -23,7 +23,7 @@ const scratch = mkdtempSync(join(tmpdir(), "prepare-merge-driver-"));
 after(() => rmSync(scratch, { recursive: true, force: true }));
 
 // The fixtures use POSIX stub executables and directory symlinks, like pm-ops's own launcher suite.
-const posixOnly = { skip: process.platform === "win32" };
+const posixOnly = { skip: process.platform === "win32" && "Requires POSIX executable fixtures and directory symlinks" };
 
 /** Every merge driver `.gitattributes` asks Git to use, e.g. `pm-history` from `merge=pm-history`. */
 const declaredDrivers = [

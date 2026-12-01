@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
+      PM_REQUIRE_TEST_SHELLS: '1'
       PM_TEST_DEPTH: quick
     strategy:
       fail-fast: false
@@ -60,6 +61,8 @@ jobs:
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
 
       - run: npm ci
+      - name: Verify PR routing with Bash
+        run: node --test test/ci-template.test.ts
       - name: Verify tracked pm project health
         run: ./node_modules/.bin/pm health --strict-exit --require-merge-drivers
       - name: Verify commit identities and private path policy

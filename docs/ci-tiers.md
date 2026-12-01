@@ -21,6 +21,12 @@ and a 30-minute timeout. No release caller or release verifier script changes.
 | Bun package graph smoke | — | yes | — | yes |
 | CodeQL | all PRs, separate workflow | separate workflow | yes, required | main pushes and weekly scan |
 
+Both Ubuntu PR jobs run the workflow routing test against Bash for every change.
+The PR and deep jobs set `PM_REQUIRE_TEST_SHELLS=1` so a missing shell fails
+the job. In the ordinary local Node suite, tests that execute Bash or `sh`
+report the missing interpreter as their skip reason. The JSON and TOON
+transport assertions run with either interpreter absent.
+
 The cheap path retains the real identity/private-path gate, identity regression
 and docs-link tests, generated changelog and packaging inventory. Executable
 tracker files select the code path. Packed acceptance already installs via Bun

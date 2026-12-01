@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { shellTestOptions } from './support/shell.ts';
 
 test('trusted publishing requires the direct-publish allowed action', () => {
   const readme = readFileSync('README.md', 'utf8');
@@ -12,7 +13,7 @@ test('trusted publishing requires the direct-publish allowed action', () => {
   assert.match(readme, /https:\/\/docs\.npmjs\.com\/trusted-publishers\//);
 });
 
-test('documented archive installs guard setup and verify the installed version', t => {
+test('documented archive installs guard setup and verify the installed version', shellTestOptions('sh'), t => {
   const readme = readFileSync('README.md', 'utf8').replaceAll('\r\n', '\n');
   const blocks = [...readme.matchAll(/^```sh\n([\s\S]*?)^```$/gm)]
     .map(match => match[1])
