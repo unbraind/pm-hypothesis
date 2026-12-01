@@ -2,6 +2,10 @@
 
 ## 2026.11.29 - 2026-11-29
 
+### Fixed
+
+- Keep the ordinary Node test suite runnable without Bash on PATH ([pm-hypothesis-github-b1aca04cba32-37](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/issues/pm-hypothesis-github-b1aca04cba32-37.toon))
+
 ### Closed
 
 - Closed: Daily gated issue sync is failing ([pm-hypothesis-github-b1aca04cba32-61](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/issues/pm-hypothesis-github-b1aca04cba32-61.toon))
