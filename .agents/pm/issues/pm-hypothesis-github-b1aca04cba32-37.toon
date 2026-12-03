@@ -6,10 +6,11 @@ status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-hypothesis#37","github_author:unbraind"
 created_at: "2026-11-16T10:50:52Z"
-updated_at: "2026-12-01T21:19:28.446Z"
+updated_at: "2026-12-03T02:29:21.115Z"
 closed_at: "2026-12-01T01:47:27Z"
 completed_at: "2026-12-01T01:47:27Z"
 author: pm-github
+release: v2026.11.29
 comments[5]{created_at,author,text}:
   "2026-12-01T00:58:14.962Z",codex-agent,"Reproduced current main with Node 24.19.0: test/ci-template.test.ts passed 4 of 4 with Bash and failed the routing assertion (null !== 0) on an empty PATH after three passes. Existing PR #65 implements the fix. Its merge conflicts were limited to independently imported tracker items 37 and 64. Retained both canonical importer records from main and will reverify the code on the updated base. Brand and Glossary still invoke Bash in their ordinary test globs. Their CI owners can use existing issue #64 to preserve all routing paths, report a local missing-shell skip, and require Bash in Linux CI."
   "2026-12-01T01:03:09.824Z",codex-agent,"Validation on the merged code: build, typecheck and lint passed. The pinned pm test command ran the six named affected and referencing files with strict shell requirements (66 passed, zero skipped or failed). A PATH limited to Node, Git and sh ran five affected files (23 passed, one explicit Bash skip, zero failures). All 40 positive and seven negative routing paths remain. The README npm and Bun examples and independent JSON and TOON assertions ran without Bash."
@@ -37,7 +38,7 @@ github_closed_at: "2026-12-01T01:47:27Z"
 github_created_at: "2026-11-16T10:50:52Z"
 github_link_only: false
 github_number: 37
-github_release: ""
+github_release: v2026.11.29
 github_state: closed
 github_state_reason: completed
 github_updated_at: "2026-12-01T01:47:27Z"
