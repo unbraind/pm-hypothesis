@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "repository": "unbraind/pm-hypothesis",
-  "baseSha": "28786d16a87e6f7e428d2ace886baca7c4111152",
-  "version": "2026.11.29",
-  "runId": 46852036404,
+  "baseSha": "07f98c405fc46d1deeb7a30f0e2bd05256889304",
+  "version": "2026.12.4",
+  "runId": 47267298762,
   "runAttempt": 1,
   "configDigest": "19f861084767fcd1b42ece3bc60c873d40cadd652aba909211d2aaf4f1e1ede6"
 }

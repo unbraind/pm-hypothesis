@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.4 - 2026-12-04
+
+### Dependencies
+
+- Bump cross-spawn from 7.0.6 to 7.1.2 ([#79](https://github.com/unbraind/pm-hypothesis/pull/79))
+- Bump the pm-toolchain group across 1 directory with 3 updates ([#77](https://github.com/unbraind/pm-hypothesis/pull/77))
+
 ## 2026.11.29 - 2026-12-02
 
 ### Fixed
