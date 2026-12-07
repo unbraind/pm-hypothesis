@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.7 - 2026-12-07
+
+### Dependencies
+
+- Bump unbraind/pm-github/.github/workflows/pm-github-sync.yml ([#83](https://github.com/unbraind/pm-hypothesis/pull/83))
+- Bump actions/setup-node from 7.1.0 to 7.2.0 ([#84](https://github.com/unbraind/pm-hypothesis/pull/84))
+
 ## 2026.12.5 - 2026-12-05
 
 ### Dependencies
