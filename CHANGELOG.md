@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.8 - 2026-12-08
+
+### Dependencies
+
+- Bump the dependencies group with 2 updates ([#87](https://github.com/unbraind/pm-hypothesis/pull/87))
+
 ## 2026.12.7 - 2026-12-07
 
 ### Dependencies
