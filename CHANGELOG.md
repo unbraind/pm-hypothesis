@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Keep schema incompatibility proofs under PM CLI registration refusals ([pm-hypothesis-schema-registration-refusal](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/issues/pm-hypothesis-schema-registration-refusal.toon))
+
 ## 2026.12.8 - 2026-12-08
 
 ### Dependencies
