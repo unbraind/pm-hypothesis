@@ -6,16 +6,17 @@ status: in_progress
 priority: 2
 tags[1]: "gh:unbraind/pm-hypothesis#89"
 created_at: "2026-12-11T14:55:19.114Z"
-updated_at: "2026-12-11T17:08:41.302Z"
+updated_at: "2026-12-11T18:56:45.011Z"
 assignee: codex-agent
 claim_principal: codex-agent
 author: codex-agent
-comments[5]{created_at,author,text}:
+comments[6]{created_at,author,text}:
   "2026-12-11T14:55:36.786Z",codex-agent,"Classification: the numeric hypothesis_record registration in test/admission-internals.test.ts and the remove-and-reregister sequence in test/edges.test.ts are both test-only fixtures. Store.register in src/store.ts is a production workspace registration path called by open; it must map a real host exit-4 unreadability refusal. The extension registerItemFields call only declares host metadata. The other test field operations exercise missing fields, allowed string restoration, or a fresh incompatible type without storing incompatible values first."
   "2026-12-11T14:57:00.566Z",codex-agent,"On a disposable copy with PM CLI 2026.12.11, both original tests failed before their intended package assertions. The native guard returned exit 4, no structured code or context, and reported four affected IDs for the preview fixture and one for the stale-revision fixture. The fresh preview fixture uses a readable numeric native record; the package marks it invalid for schema and refuses a new source without writes. The fresh register fixture independently expects the package incompatible-type error."
   "2026-12-11T15:00:46.621Z",codex-agent,"Revert proof on PM CLI 2026.12.11: keeping the regression tests and reverting only the new production registration catch made the public open test return generic HypothesisError code sdk instead of schema with the affected item ID (1 pass, 1 fail). Restoring the catch passed 2/2. Unmodified original fixtures separately failed 2/2 during host setup on 2026.12.11. The linked locked regression command passed 25/25."
   "2026-12-11T16:11:16.315Z",codex-agent,"Disposable copy installed npm i --no-save @unbrained/pm-cli@2026.12.11 and confirmed that version. The three changed test files passed 25/25, and the full-depth build plus node --test --test-concurrency=2 test/*.test.ts suite passed 1647/1647, with zero failures, skips, cancellations or todos. Neither dependency file changed."
   "2026-12-11T17:08:41.302Z",codex-agent,"Locked PM CLI 2026.12.1: linked changed-test command passed 25/25, and the full-depth build plus node --test --test-concurrency=2 test/*.test.ts suite passed 1647/1647, with zero failures, skips, cancellations or todos. PM CLI 2026.12.11 in the disposable copy produced the same counts."
+  "2026-12-11T18:56:45.011Z",claude-hub,"Orchestrator: CI coverage on fb8de3a missed branch src/store.ts:96 (item_document_invalid on read). The removed forced-registration assertions had covered it. Added an edges test that edits a stored item file so its value violates the registered number field (a direct SDK write is validated, so a hand edit is the only way to model it). It reaches the branch on pm CLI 2026.12.1 and 2026.12.11 (11/11 each). Typecheck, lint and duplication pass."
 files[5]{path,scope}:
   src/store.ts,project
   test/admission-internals.test.ts,project
