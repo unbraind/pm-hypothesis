@@ -3,7 +3,30 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import type { TestContext } from 'node:test';
 import { PmClient } from '@unbrained/pm-cli/sdk';
+import pmPackage from '@unbrained/pm-cli/package.json' with { type: 'json' };
 import { open, add } from '../index.ts';
+import { rethrowHypothesisRegistrationError } from '../src/store.ts';
+import { HypothesisError } from '../src/core.ts';
+import assert from 'node:assert/strict';
+
+const [year, month, day] = pmPackage.version.split('.').map(Number);
+/** The fixture also runs under the older lock, where unsafe registration was permitted. */
+export const hostGuardsReadability = year * 10000 + month * 100 + day >= 20261207;
+
+/** Exercise numeric registration over populated records with the installed host's admission policy. */
+export async function checkPopulatedNumericRegistration(f: Awaited<ReturnType<typeof emptyTracker>>, ids: string[], force?: boolean): Promise<void> {
+  const register = () => f.client.schemaAddField('hypothesis_record', { type: 'number', force });
+  if (!hostGuardsReadability) { await register(); return; }
+  const before = await durable(f.workspace);
+  await assert.rejects(register().catch(rethrowHypothesisRegistrationError), error => {
+    assert.ok(error instanceof HypothesisError);
+    assert.equal(error.code, 'schema');
+    const targets = /^Correct hypothesis_record on (.+), then retry registration$/u.exec(error.remedy);
+    assert.deepEqual(targets?.[1].split(', ').sort(), [...ids].sort());
+    return true;
+  });
+  assert.deepEqual(await durable(f.workspace), before);
+}
 
 /** Initialize a real empty SDK tracker before any extension-owned schema or item writes. */
 export async function emptyTracker(t: TestContext) {

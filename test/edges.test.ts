@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { activateExtensionForTest } from '@unbrained/pm-cli/sdk/testing';
 import { defineExtension, defineCommand } from '@unbrained/pm-cli/sdk/authoring';
@@ -8,7 +10,7 @@ import { data, inert, packet, safe } from '../src/core.ts';
 import { Store, state } from '../src/store.ts';
 import { evidenceStatus } from '../src/hypothesis.ts';
 import type { Investigation } from '../index.ts';
-import { tracker } from './helpers.ts';
+import { checkPopulatedNumericRegistration, durable, emptyTracker, tracker } from './helpers.ts';
 
 /** Small direct state fixtures supplement the real SDK property corpus for edge branches. */
 function empty(): Investigation { return { version: 1, revision: 0, hypotheses: [], observations: [] }; }
@@ -67,8 +69,31 @@ test('real schema conflicts fail closed and stale expected revisions never chang
   await assert.rejects(observe(f.investigation, 'key', 'value', { ...f.options, expectedRevision: 9 }), { code: 'conflict' });
   assert.deepEqual(state((await new Store(f.options).get(f.investigation)).hypothesis_state), before);
   const schema = await f.client.schemaListFields(); assert.ok(schema.fields.some(field => field.key === 'hypothesis_state'));
-  await f.client.schemaRemoveField('hypothesis_record', { force: true }); await f.client.schemaAddField('hypothesis_record', { type: 'number' });
-  await assert.rejects(new Store(f.options).register(), { code: 'schema' });
+  await f.client.schemaRemoveField('hypothesis_record', { force: true });
+  await checkPopulatedNumericRegistration(f, [f.investigation]);
+  const fresh = await emptyTracker(t);
+  await fresh.client.schemaAddField('hypothesis_record', { type: 'number' });
+  const unchanged = await durable(fresh.workspace);
+  await assert.rejects(new Store(fresh.options).register(), { code: 'schema', message: /incompatible type/ });
+  assert.deepEqual(await durable(fresh.workspace), unchanged);
+});
+
+/** Item files edited outside pm can disagree with a schema the host now refuses to change over populated items. */
+test('a stored item that violates its registered field type is a schema refusal on read', async t => {
+  const f = await emptyTracker(t);
+  await f.client.schemaAddField('hypothesis_record', { type: 'number' });
+  const id = 'hyp-invalid-document';
+  // Registered extension fields are dynamic create options, outside the static option type.
+  const createOptions = { id, type: 'Task', title: 'Hand-edited record', hypothesisRecord: 42 };
+  await f.client.create(createOptions);
+  const find = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? find(join(dir, entry.name)) : entry.name === `${id}.toon` ? [join(dir, entry.name)] : []);
+  const [file] = find(f.workspace);
+  const text = readFileSync(file, 'utf8');
+  assert.match(text, /^hypothesis_record: 42$/mu);
+  writeFileSync(file, text.replace(/^hypothesis_record: 42$/mu, 'hypothesis_record: "not a number"'));
+  const unchanged = await durable(f.workspace);
+  await assert.rejects(new Store(f.options).get(id), { name: 'HypothesisError', code: 'schema', message: 'Native SDK rejected an invalid item document' });
+  assert.deepEqual(await durable(f.workspace), unchanged);
 });
 
 test('owner contention refuses without rebasing the invocation', async t => {

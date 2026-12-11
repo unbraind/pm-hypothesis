@@ -12,6 +12,17 @@ import type { Boundary, Investigation, Options } from './types.ts';
 
 /** Registered scalar envelopes keep domain records on native SDK items. */
 export const FIELDS: SchemaFieldDefinition[] = ['hypothesis_state', 'hypothesis_record'].map(name => ({ name, type: 'string', optional: true }));
+/** Keep the host's schema refusal actionable without relaying stored values or unrelated errors. */
+export function rethrowHypothesisRegistrationError(error: unknown): never {
+  if (!(error instanceof Error) || !('exitCode' in error) || error.exitCode !== EXIT_CODE.CONFLICT) throw error;
+  // The host currently puts its bounded item sample in the message, not structured context.
+  const refusal = /^Field "(hypothesis_(?:state|record))" was not registered: as defined it would leave (\d+) item\(s\) unreadable: (.+)\. Change or set those values first, then register the field\.$/u.exec(error.message);
+  if (refusal === null) throw error;
+  const ids = [...refusal[3].matchAll(/(?:^|, )([\w.-]+) \(/gu)].map(match => match[1]);
+  const more = Number(refusal[2]) - ids.length;
+  const targets = more > 0 ? `${ids.join(', ')} (and ${more} more)` : ids.join(', ');
+  throw new HypothesisError('schema', `Registering ${refusal[1]} would make existing items unreadable`, `Correct ${refusal[1]} on ${targets}, then retry registration`);
+}
 /** Immutable source plan, carrying its observed version without writing it. */
 export interface RecordPlan { snapshot: SourceSnapshot; create?: BulkItemCreateMutation }
 /** Canonical explanation encoding retained for SDK integrations. */
@@ -70,7 +81,7 @@ export class Store {
     for (const [name, folder] of [['Question', 'questions'], ['Test', 'tests']]) {
       if (![...types.builtin, ...types.custom, ...types.extension].some(type => type.name === name)) await this.client.schemaAddType(name, { folder, description: 'Native investigation context', author: await this.author() });
     }
-    for (const definition of FIELDS) if (!fields.some(entry => entry.key === definition.name)) await this.client.schemaAddField(definition.name, { type: 'string', description: 'pm-hypothesis versioned native record', author: await this.author() });
+    for (const definition of FIELDS) if (!fields.some(entry => entry.key === definition.name)) await this.client.schemaAddField(definition.name, { type: 'string', description: 'pm-hypothesis versioned native record', author: await this.author() }).catch(rethrowHypothesisRegistrationError);
   }
   /** Read projected native fields with complete unbounded SDK output; source strings are never summaries. */
   async get(id: string): Promise<GetResult['item']> {
