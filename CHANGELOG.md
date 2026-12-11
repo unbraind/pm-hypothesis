@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- Keep schema incompatibility proofs under PM CLI registration refusals ([pm-hypothesis-schema-registration-refusal](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/issues/pm-hypothesis-schema-registration-refusal.toon))
+
 ### Dependencies
 
 - Bump the pm-toolchain group across 1 directory with 3 updates

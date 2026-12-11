@@ -8,7 +8,7 @@ import { Store, state } from '../src/store.ts';
 import { Attempts } from '../src/attempts.ts';
 import { digest } from '../src/core.ts';
 import { add, matrix, observe, open } from '../index.ts';
-import { durable, emptyTracker, incident, tracker } from './helpers.ts';
+import { checkPopulatedNumericRegistration, durable, emptyTracker, incident, tracker } from './helpers.ts';
 
 /** SDK registry roles, rather than a local list of status labels, control source use. */
 test('native registry: aliases, unknown projections and every terminal role are resolved by the SDK', async t => {
@@ -24,8 +24,24 @@ test('native preview refuses native required fields and incompatible metadata wi
   const f = await incident(t);
   await f.client.schemaAddField('native_required', { type: 'string', requiredOnCreate: true, requiredTypes: ['Test'] });
   const before = await durable(f.workspace); await assert.rejects(observe(f.investigation, 'required-probe', 'yes', f.options), { code: 'validation' }); assert.deepEqual(await durable(f.workspace), before);
-  await f.client.schemaRemoveField('native_required'); await f.client.schemaAddField('hypothesis_record', { type: 'number', force: true });
-  const changed = await durable(f.workspace); await assert.rejects(matrix(f.investigation, f.options), { code: 'schema' }); await assert.rejects(add(f.investigation, 'New explanation', [{ observation: 'probe', value: 'yes' }], f.options), { code: 'schema' }); assert.deepEqual(await durable(f.workspace), changed);
+  await f.client.schemaRemoveField('native_required');
+  await checkPopulatedNumericRegistration(f, [f.investigation, f.a, f.b, f.c], true);
+
+  const fresh = await emptyTracker(t);
+  await new Store(fresh.options).register();
+  await fresh.client.schemaAddField('hypothesis_record', { type: 'number', force: true });
+  const owner = 'hyp-preview-owner'; const source = 'hyp-preview-source';
+  const predictions = [{ observation: 'probe', value: 'yes' }];
+  const investigation = { version: 1, revision: 1, hypotheses: [{ id: source, statement: 'Native explanation', predictions }], observations: [] };
+  const ownerOptions = { id: owner, type: 'Issue', title: 'Native owner', hypothesisState: JSON.stringify(investigation) };
+  const sourceOptions = { id: source, type: 'Question', title: 'Native explanation', parent: owner, hypothesisRecord: 42 };
+  await fresh.client.create(ownerOptions); await fresh.client.create(sourceOptions);
+  const changed = await durable(fresh.workspace);
+  const preview = await matrix(owner, fresh.options);
+  assert.equal(preview.rows[0].status, 'invalid');
+  assert.deepEqual(preview.receipt.sourceIssues?.returned, [{ id: source, kind: 'hypothesis', reason: 'schema' }]);
+  await assert.rejects(add(owner, 'New explanation', predictions, fresh.options), { code: 'validation' });
+  assert.deepEqual(await durable(fresh.workspace), changed);
 });
 
 test('native preview does not adopt a committed journal as fresh validation', async t => {
