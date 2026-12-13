@@ -2,12 +2,17 @@ id: pm-hypothesis-first-release-tag-1213
 title: Restore the first npm release tag and changelog section
 description: Restore the changelog section for the first npm publication from its verified source commit and pin pm-changelog 2026.12.12.
 type: Chore
-status: open
+status: closed
 priority: 2
 tags[1]: "gh:unbraind/pm-cli-companion#437"
 created_at: "2026-12-13T00:37:46.960Z"
-updated_at: "2026-12-13T00:39:04.681Z"
+updated_at: "2026-12-13T01:01:58.358Z"
+closed_at: "2026-12-13T01:01:58.328Z"
+completed_at: "2026-12-13T01:01:58.328Z"
 author: codex-agent
+resolution: Implemented and merged in #99 (5767143).
+expected_result: The change described by this item is on main.
+actual_result: "Merged in #99 as 5767143; checks successful at head aa9666b: CodeQL, codeql, test (22), test (26)."
 comments[3]{created_at,author,text}:
   "2026-12-13T00:37:53.554Z",codex-agent,"Verify the npm publication time, the source commit and the artifact section before creating a tag. Regenerate the changelog and compare every published section against its baseline."
   "2026-12-13T00:38:59.230Z",codex-agent,"Verified npm publication 2026-11-15T19:46:31.837Z and source commit 09d2c44a3fc1ef208649969dd79d6dca3a3f612d. The npm artifact and source 2026.10.25 section share SHA-256 61b49f3b798ccbdccbc38b43f1d2d79f80ec6adde19515aa6b250b3087eb07d5. The proposed lightweight tag is v2026.10.25."
@@ -21,4 +26,5 @@ tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
   node --test --test-concurrency=2 test/automation-changelog.test.ts test/release-workflow.test.ts,project,codex-agent,"2026-12-13T00:38:29.926Z",local_mutation,fix/restore-first-release-tag-1213
 docs[1]{path,scope,note}:
   CHANGELOG.md,project,Published section and current release notes
+close_reason: "Delivered by #99 \"Restore the untagged 2026.10.25 release section (pm-changelog 2026.12.12 + release tag)\" (merged as 5767143). Checks successful at the PR head aa9666b: CodeQL, codeql, test (22), test (26)."
 body: ""
