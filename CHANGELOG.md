@@ -6,6 +6,10 @@
 
 - Clear the moderate glob advisories in the development dependency graph ([pm-hypothesis-yybt](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/tasks/pm-hypothesis-yybt.toon))
 
+### Other
+
+- Restore the first npm release tag and changelog section ([pm-hypothesis-first-release-tag-1213](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/chores/pm-hypothesis-first-release-tag-1213.toon))
+
 ## 2026.12.11 - 2026-12-11
 
 ### Fixed
