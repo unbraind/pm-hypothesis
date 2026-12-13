@@ -7,7 +7,7 @@ status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-hypothesis#6","github_author:unbraind"
 created_at: "2026-10-25T09:17:53Z"
-updated_at: "2026-11-29T12:04:07.218Z"
+updated_at: "2026-12-13T17:54:43.004Z"
 closed_at: "2026-10-26T17:10:29Z"
 completed_at: "2026-10-26T17:10:29Z"
 author: codex-agent
@@ -173,7 +173,7 @@ github_closed_at: "2026-10-26T17:10:29Z"
 github_created_at: "2026-10-25T09:17:53Z"
 github_link_only: false
 github_number: 6
-github_release: v2026.11.19
+github_release: v2026.10.25
 github_state: closed
 github_state_reason: completed
 github_updated_at: "2026-10-26T17:10:29Z"
