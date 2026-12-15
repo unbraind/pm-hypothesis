@@ -1,10 +1,14 @@
 # Changelog
 
-## Unreleased
+## 2026.12.15 - 2026-12-15
 
 ### Other
 
 - Restore published changelog corrections ([pm-hypothesis-restore-published-sections-1214](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/chores/pm-hypothesis-restore-published-sections-1214.toon))
+
+### Dependencies
+
+- Bump the dependencies group with 2 updates ([#108](https://github.com/unbraind/pm-hypothesis/pull/108))
 
 ## 2026.12.14 - 2026-12-14
 
