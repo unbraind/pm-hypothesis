@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.17 - 2026-12-17
+
+### Dependencies
+
+- Bump pm-ops ([#113](https://github.com/unbraind/pm-hypothesis/pull/113))
+- Bump eslint ([#111](https://github.com/unbraind/pm-hypothesis/pull/111))
+
 ## 2026.12.16 - 2026-12-16
 
 ### Dependencies
