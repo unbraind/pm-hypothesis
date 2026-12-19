@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.19 - 2026-12-19
+
+### Dependencies
+
+- Bump the pm-toolchain group with 3 updates ([#117](https://github.com/unbraind/pm-hypothesis/pull/117))
+- Bump @babel/eslint-parser ([#118](https://github.com/unbraind/pm-hypothesis/pull/118))
+
 ## 2026.12.18 - 2026-12-18
 
 ### Dependencies
