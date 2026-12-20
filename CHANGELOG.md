@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.20 - 2026-12-20
+
+### Dependencies
+
+- Bump the codeql-action group with 2 updates ([#120](https://github.com/unbraind/pm-hypothesis/pull/120))
+- Bump unbraind/pm-github/.github/workflows/pm-github-sync.yml ([#121](https://github.com/unbraind/pm-hypothesis/pull/121))
+
 ## 2026.12.19 - 2026-12-19
 
 ### Dependencies
