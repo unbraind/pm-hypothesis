@@ -62,6 +62,8 @@ jobs:
 
       - run: npm ci
       - name: Verify PR routing with Bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: node --test test/ci-template.test.ts
       - name: Verify tracked pm project health
         run: ./node_modules/.bin/pm health --strict-exit --require-merge-drivers
@@ -69,15 +71,21 @@ jobs:
         run: npm run identity:check
       - name: Documentation and tracker gates
         if: steps.changes.outputs.code != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           npm run changelog:check
           npm run pack:dry-run
           node --test test/tooling.test.ts test/automation-changelog.test.ts
       - name: Node 22 build and quick tests
         if: steps.changes.outputs.code == 'true' && matrix.node-version == 22
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: npm test
       - name: Quick npm release gate
         if: steps.changes.outputs.code == 'true' && matrix.node-version == 26
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: npm run release:check
       # Packed acceptance already proves Bun installation and bunx activation.
       - name: Bun package graph smoke
