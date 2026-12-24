@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2026.12.24 - 2026-12-24
 
 ### Fixed
 
@@ -8,6 +8,7 @@
 
 ### Dependencies
 
+- Bump pm-changelog ([#130](https://github.com/unbraind/pm-hypothesis/pull/130))
 - Bump the dependencies group across 1 directory with 2 updates ([#124](https://github.com/unbraind/pm-hypothesis/pull/124))
 
 ## 2026.12.23 - 2026-12-23
