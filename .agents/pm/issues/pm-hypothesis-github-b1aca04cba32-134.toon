@@ -1,0 +1,24 @@
+id: pm-hypothesis-github-b1aca04cba32-134
+title: Node 22 release checks can fail during changelog fixture cleanup with ENOTEMPTY
+description: "GH issue #134: https://github.com/unbraind/pm-hypothesis/issues/134 · author @unbraind · state reason completed · created 2026-12-25T07:30:56Z · updated 2026-12-25T08:51:30Z"
+type: Issue
+status: closed
+priority: 2
+tags[2]: "gh:unbraind/pm-hypothesis#134","github_author:unbraind"
+created_at: "2026-12-25T07:30:56Z"
+updated_at: "2026-12-25T10:44:14.434Z"
+closed_at: "2026-12-25T08:51:30Z"
+completed_at: "2026-12-25T08:51:30Z"
+author: pm-github
+close_reason: "Closed on GitHub as completed on 2026-12-25T08:51:30Z"
+github_close_reason: "Closed on GitHub as completed on 2026-12-25T08:51:30Z"
+github_closed_at: "2026-12-25T08:51:30Z"
+github_created_at: "2026-12-25T07:30:56Z"
+github_link_only: false
+github_number: 134
+github_release: ""
+github_state: closed
+github_state_reason: completed
+github_updated_at: "2026-12-25T08:51:30Z"
+github_url: "https://github.com/unbraind/pm-hypothesis/issues/134"
+body: "### Observed\n\nOn [release PR #133](https://github.com/unbraind/pm-hypothesis/pull/133), exact head `2a8d568a9f4bdf315f7c820d24a776cac205be33`, the [Node 22 quick-test job](https://github.com/unbraind/pm-hypothesis/actions/runs/51741335597/job/159953174851) reported 516 passes out of 517. The only failed test was `the configured sync regeneration passes the package changelog check in a real temporary tracker` (`test/automation-changelog.test.ts:16`). The reported error came from removing the temporary home: `ENOTEMPTY` at `.pm-cli/runtime/telemetry`, with a `rmdirSync` stack. The [Node 26 job](https://github.com/unbraind/pm-hypothesis/actions/runs/51741335597/job/159953174629) passed.\n\nThis is an observed release-gate failure, not evidence that the generated changelog was wrong or that the PR introduced it. Whether a background writer caused the nonempty directory is not yet established. Similar historical failures are tracked separately in [pm-changelog #405](https://github.com/unbraind/pm-changelog/issues/405) and [pm-ops #468](https://github.com/unbraind/pm-ops/issues/468).\n\n### Expected\n\nThe synthetic tracker test should finish cleanup deterministically on Node 22 and preserve the original assertion result. Check that the fixture prevents background telemetry writes and/or waits for its child processes before removing its temporary home; verify the exact test and the Node 22 quick gate without masking test or cleanup errors.\n\n---\n\n### GitHub comments (1)\n\n> **@unbraind** (2026-12-25T08:51:30Z)\n>\n> Fixed by #135.\n> \n> The background writer is confirmed as the source of the folder: the test ran the pm CLI with telemetry switched on, and the new assertion that `home/.pm-cli/runtime/telemetry` does not exist fails on the previous version. The commands of the test now run with telemetry and error reporting switched off, so nothing writes there while the test removes the folder. The same change is merged in pm-http (#133) and pm-rlm (#155)."
