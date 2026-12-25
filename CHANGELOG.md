@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Changelog automation test starts no telemetry ([pm-hypothesis-changelog-fixture-telemetry](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/issues/pm-hypothesis-changelog-fixture-telemetry.toon))
+
 ## 2026.12.25 - 2026-12-25
 
 ### Dependencies
