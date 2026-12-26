@@ -6,17 +6,18 @@ status: closed
 priority: 2
 tags[2]: "gh:unbraind/pm-hypothesis#134","github_author:unbraind"
 created_at: "2026-12-25T07:30:56Z"
-updated_at: "2026-12-25T10:44:14.434Z"
+updated_at: "2026-12-26T10:17:12.728Z"
 closed_at: "2026-12-25T08:51:30Z"
 completed_at: "2026-12-25T08:51:30Z"
 author: pm-github
+release: v2026.12.26
 close_reason: "Closed on GitHub as completed on 2026-12-25T08:51:30Z"
 github_close_reason: "Closed on GitHub as completed on 2026-12-25T08:51:30Z"
 github_closed_at: "2026-12-25T08:51:30Z"
 github_created_at: "2026-12-25T07:30:56Z"
 github_link_only: false
 github_number: 134
-github_release: ""
+github_release: v2026.12.26
 github_state: closed
 github_state_reason: completed
 github_updated_at: "2026-12-25T08:51:30Z"
