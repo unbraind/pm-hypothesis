@@ -1,10 +1,18 @@
 # Changelog
 
-## Unreleased
+## 2026.12.26 - 2026-12-26
 
 ### Fixed
 
 - Changelog automation test starts no telemetry ([pm-hypothesis-changelog-fixture-telemetry](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/issues/pm-hypothesis-changelog-fixture-telemetry.toon))
+
+### Closed
+
+- Closed: Node 22 release checks can fail during changelog fixture cleanup with ENOTEMPTY ([pm-hypothesis-github-b1aca04cba32-134](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/issues/pm-hypothesis-github-b1aca04cba32-134.toon))
+
+### Dependencies
+
+- Bump pm-changelog ([#137](https://github.com/unbraind/pm-hypothesis/pull/137))
 
 ## 2026.12.25 - 2026-12-25
 
