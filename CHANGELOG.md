@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.27 - 2026-12-27
+
+### Closed
+
+- Closed: Coordinate Bash-free routing tests with the Brand and Glossary CI owners ([pm-hypothesis-github-b1aca04cba32-64](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/issues/pm-hypothesis-github-b1aca04cba32-64.toon))
+
 ## 2026.12.26 - 2026-12-26
 
 ### Fixed
