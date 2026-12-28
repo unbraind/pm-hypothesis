@@ -2,14 +2,19 @@ id: pm-hypothesis-option-help
 title: Explain every option in the help
 description: "The help described an option by its own name and one example, the needed ones were not marked, and a refusal did not say which one was missing."
 type: Task
-status: in_progress
+status: closed
 priority: 2
 tags[2]: agent-ux,help
 created_at: "2026-12-28T10:31:14.183Z"
-updated_at: "2026-12-28T10:43:02.567Z"
+updated_at: "2026-12-28T12:03:41.953Z"
+closed_at: "2026-12-28T12:03:40.074Z"
+completed_at: "2026-12-28T12:03:40.074Z"
 author: pi-agent
 estimated_minutes: 40
 acceptance_criteria: Every option and argument has an explanation; pm knows which options a command needs and names a missing one; an empty value is refused with the name of its option; a test keeps this
+resolution: A table explains each option and argument; needed options are declared to pm; refusals name their option
+expected_result: An agent can call each command from its help alone
+actual_result: The checker of the companion finds no gap; the help test and the command suites pass; the texts were read against the code
 comments[1]{created_at,author,text}:
   "2026-12-28T10:42:32.983Z",pi-agent,"A table explains each option, switch and argument of the eight hypothesis commands; the needed options are declared to pm so it refuses a call without them (missing_required_option), and an empty value is refused with the name of its option. The new help test lists the needed options per command; the command suites pass. No behaviour changed otherwise."
 files[2]{path,scope,note}:
@@ -17,4 +22,5 @@ files[2]{path,scope,note}:
   test/help.test.ts,project,keeps every option explained
 tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
   node --test test/help.test.ts,project,pi-agent,"2026-12-28T10:42:31.867Z",local_mutation,fix/option-help
+close_reason: Every option is explained in the help
 body: ""
