@@ -2,9 +2,19 @@
 
 ## Unreleased
 
+### Fixed
+
+- Daily release never publishes: npm reads release-artifact/package.tgz as a GitHub repository ([pm-hypothesis-1d7g](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/issues/pm-hypothesis-1d7g.toon)) (recorded late, declared release v2026.10.25)
+
 ### Other
 
+- Adopt the released reusable Daily Release caller ([pm-hypothesis-release-caller-rollout](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/tasks/pm-hypothesis-release-caller-rollout.toon)) (recorded late, declared release v2026.10.25)
+- Use the unbrained commit identity ([pm-hypothesis-identity-unbrained](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/chores/pm-hypothesis-identity-unbrained.toon)) (recorded late, declared release v2026.11.20)
 - Explain every option in the help ([pm-hypothesis-option-help](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/tasks/pm-hypothesis-option-help.toon))
+
+### Dependencies
+
+- Bump the pm-toolchain group with 3 updates ([#146](https://github.com/unbraind/pm-hypothesis/pull/146))
 
 ## 2026.12.28 - 2026-12-28
 

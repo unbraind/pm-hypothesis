@@ -2,12 +2,18 @@ id: pm-hypothesis-ci-v2
 title: Apply Fleet CI v2 quick and deep tiers
 description: Companion pm-cli-website-dyhg. Preserve required checks and all release evidence with hosted quick PR validation and local full deep gates.
 type: Task
-status: in_progress
+status: closed
 priority: 2
 tags[4]: ci,"gh:unbraind/pm-hypothesis#35","gh:unbraind/pm-hypothesis#36",performance
 created_at: "2026-11-15T15:11:15.927Z"
-updated_at: "2026-11-16T08:40:59.394Z"
+updated_at: "2026-12-28T19:12:55.839Z"
+closed_at: "2026-12-28T19:12:55.813Z"
+completed_at: "2026-11-16T09:45:33.000Z"
 author: codex-sol
+release: v2026.11.19
+resolution: "Duplicate of the entry for this item, which the changelog already lists. Hypothesis kept the required quick PR checks and moved full npm and Bun release gates to deep CI, with passing PR checks recorded."
+expected_result: The acceptance criteria of this item are met on main.
+actual_result: "Checked on main on 2026-12-23: .github/workflows/ci.yml:16; .github/workflows/ci-deep.yml:52; .agents/pm/tasks/pm-hypothesis-ci-v2.toon"
 comments[9]{created_at,author,text}:
   "2026-11-15T15:14:14.299Z",codex-sol,"Required checks verified: test (22), test (26), codeql. CodeQL stays unfiltered. Baseline main run 43707230819: Node 22 wall 46m40s/execution 9m06s; Node 26 wall 65m42s/execution 11m16s. Job logs recovered via jobs API: full coverage phases 308.93s/304.10s, exhaustive 1312-case interleaving matrix 287.32s, transport property cases 88.41s. Quick selects deterministic prefixes per command and format plus 25/100 SDK samples. Generated counts remain nonvacuous; fixed boundary/seed suites remain unchanged. Cheap tier retains identity/privacy, tooling/docs links, changelog automation and actual pack inventory."
   "2026-11-15T15:14:55.203Z",codex-sol,"Typecheck passed (2.56s), lint passed (3.06s), strict unique-key YAML parsing passed; actionlint unavailable. Touched quick suites are running. Test-scale audit found only acceptance/revert child watchdogs to scale; product token budgets and assertions remain literal. No control-character filenames are generated. Full depth is not run locally."
@@ -68,4 +74,5 @@ tests[5]:
       source_ref: ci/v2-template-followup
 docs[1]{path,scope}:
   docs/ci-tiers.md,project
+close_reason: "Duplicate of the entry for this item, which the changelog already lists. Hypothesis kept the required quick PR checks and moved full npm and Bun release gates to deep CI, with passing PR checks recorded."
 body: ""
