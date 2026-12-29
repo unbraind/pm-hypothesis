@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Run the Bun gate of CI Deep at quick depth ([pm-hypothesis-quick-bun-gate](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/issues/pm-hypothesis-quick-bun-gate.toon))
+
+### Dependencies
+
+- Bump the pm-toolchain group with 3 updates ([#149](https://github.com/unbraind/pm-hypothesis/pull/149))
+
 ## 2026.12.29 - 2026-12-29
 
 ### Fixed
