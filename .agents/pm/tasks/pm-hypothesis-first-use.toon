@@ -1,0 +1,26 @@
+id: pm-hypothesis-first-use
+title: Make the first pm-hypothesis investigation reproducible
+description: ""
+type: Task
+status: open
+priority: 2
+tags: []
+created_at: "2026-12-30T00:41:51.740Z"
+updated_at: "2026-12-30T00:50:30.292Z"
+author: codex-agent
+comments[3]{created_at,author,text}:
+  "2026-12-30T00:49:18.524Z",codex-agent,"Published and packed 2026.12.29 activated with npm and Bun in Git and plain projects. The published package accepted a new attachment on a closed Issue, used a generic SDK error for unknown and deleted owner IDs, and advertised a 1000-token matrix default despite using 10000. The filesystem SDK preserved a custom active status and correctly stopped using sources after a custom terminal status or deletion. A custom type outside Question and Issue refused by design. An investigation and explanation worked in a 1000-item tracker. A concurrent write refused with exit 3 and the same intent succeeded on retry. French and German values and a +13:00 acquisition time round-tripped."
+  "2026-12-30T00:49:21.137Z",codex-agent,"Stdio MCP reached the extension, but a fresh open and a read with a deleted source failed because the native host and package loaded separate SDK error classes. The public expected-error predicate preserves absence handling across those boundaries. A real pm-evidence installation returned host-available for a citation reference. Prediction equality is exact strings by design."
+  "2026-12-30T00:50:26.688Z",codex-agent,"The closed-target, missing-owner and help regressions failed 3 of 3 before their fixes. The stdio regression failed separately before changing the error predicate. Commands, help and README tests passed 9 of 9 after the fixes; the targeted deleted-record retry test also passed. The revised npm walkthrough ran from an empty project. A fresh Bun tarball opened and recorded an observation over MCP, then reported the deleted source without losing the investigation. Typecheck, build, lint, docstrings and duplication passed."
+files[5]{path,scope}:
+  src/commands.ts,project
+  src/hypothesis.ts,project
+  src/store.ts,project
+  test/commands.test.ts,project
+  test/help.test.ts,project
+tests[1]{command,scope,provenance{author,created_at,source_kind,source_ref}}:
+  "timeout 45s node --test --test-concurrency=2 --test-name-pattern=\"opening an investigation|missing investigation commands|help explains|stdio MCP\" test/commands.test.ts test/help.test.ts",project,codex-agent,"2026-12-30T00:49:28.207Z",local_mutation,fix/first-use
+docs[2]{path,scope}:
+  ARCHITECTURE.md,project
+  README.md,project
+body: ""

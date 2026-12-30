@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { acquireLockLease, commitItemMutations, EXIT_CODE, getHistoryPath, PmCliError, PmClient, readHistorySnapshot, readSettings, selectImportAuthor } from '@unbrained/pm-cli/sdk';
+import { acquireLockLease, commitItemMutations, EXIT_CODE, getHistoryPath, isPmCliExpectedError, PmCliError, PmClient, readHistorySnapshot, readSettings, selectImportAuthor } from '@unbrained/pm-cli/sdk';
 import type { BulkItemCreateMutation, BulkItemMutation, GetResult, LockLease } from '@unbrained/pm-cli/sdk';
 import type { SchemaFieldDefinition } from '@unbrained/pm-cli/sdk/authoring';
 import { data, digest, HypothesisError, inert, requireInput } from './core.ts';
@@ -97,10 +97,24 @@ export class Store {
       throw error;
     }
   }
+  /** Explain a missing owner without exposing SDK paths or changing source reads. */
+  private async getOwner(id: string): Promise<GetResult['item']> {
+    try { return await this.get(id); }
+    catch (error) {
+      if (!isPmCliExpectedError(error) || error.exitCode !== EXIT_CODE.NOT_FOUND) throw error;
+      const message = error.context.code === 'item_deleted' ? 'Investigation item was deleted' : 'Investigation item was not found';
+      throw new HypothesisError('sdk', message, 'Run pm list or pm search in this tracker and retry with an existing investigation or attach to an active Question or Issue');
+    }
+  }
+  /** An attachment starts work only on a native question or issue in an active lifecycle. */
+  private requireAttachable(item: GetResult['item'], schema: AdmissionSchema): void {
+    requireInput(item.type === 'Question' || item.type === 'Issue', 'Investigation owner must be a Question or Issue');
+    if (!usableSource(item, schema)) throw new HypothesisError('invalid', 'Cannot open an investigation on an inactive item', 'Reopen the item or choose an active Question or Issue');
+  }
   /** Absence is an explicit precondition; unrelated SDK failures remain failures. */
   async optional(id: string): Promise<GetResult['item'] | undefined> {
     try { return await this.get(id); }
-    catch (error) { if (error instanceof PmCliError && error.exitCode === EXIT_CODE.NOT_FOUND) return undefined; throw error; }
+    catch (error) { if (isPmCliExpectedError(error) && error.exitCode === EXIT_CODE.NOT_FOUND) return undefined; throw error; }
   }
   /** Read one authoritative schema/status snapshot through the SDK. */
   async schema(): Promise<AdmissionSchema> { return admissionSchema(this.client, this.options.workspace, this.options.backend === 'remote'); }
@@ -158,7 +172,7 @@ export class Store {
   }
   /** Read current validity under one owner/source snapshot before deriving any decision. */
   async view(id: string) {
-    const schema = this.policy = await this.schema(); const owner = await this.get(id); requireInput(owner.type === 'Question' || owner.type === 'Issue', 'Investigation owner must be a Question or Issue');
+    const schema = this.policy = await this.schema(); const owner = await this.getOwner(id); requireInput(owner.type === 'Question' || owner.type === 'Issue', 'Investigation owner must be a Question or Issue');
     const value = state(owner.hypothesis_state); const sources = await this.sources(value, schema);
     await this.boundary('owner-read');
     return this.withSources([{ id: owner.id, item: owner }, ...sources], async () => { sameSchema(schema, await this.schema()); return { id: owner.id, value, sources, issues: sourceIssues(owner.id, value, sources) }; });
@@ -199,8 +213,9 @@ export class Store {
   /** Fix all preconditions once; fresh creates stay in memory until the one batch. */
   async mutate(id: string, change: (value: Investigation, sources: SourceSnapshot[]) => string | undefined, prepare?: (owner: GetResult['item'], value: Investigation) => Promise<RecordPlan[]>, initialize = false, capturedOwner?: GetResult['item']): Promise<{ id: string; value: Investigation }> {
     try {
-      this.writable(); const schema = this.policy = await this.schema(); const item = capturedOwner ?? await this.get(id); id = item.id;
-      requireInput(item.type === 'Question' || item.type === 'Issue', 'Investigation owner must be a Question or Issue');
+      this.writable(); const schema = this.policy = await this.schema(); const item = capturedOwner ?? await this.getOwner(id); id = item.id;
+      if (initialize) this.requireAttachable(item, schema);
+      else requireInput(item.type === 'Question' || item.type === 'Issue', 'Investigation owner must be a Question or Issue');
       const initial = initialize && item.hypothesis_state === undefined;
       const value: Investigation = initial ? { version: 1, revision: 0, hypotheses: [], observations: [] } : state(item.hypothesis_state);
       this.expected(value); const dependencies = await this.sources(value, schema);
@@ -233,12 +248,14 @@ export class Store {
   }
   /** Create the investigation and its initial envelope in one native SDK creation. */
   async initialize(id: string, title: string, create: boolean): Promise<{ id: string }> {
-    this.writable(); const schema = this.policy = await this.schema(); const item = await this.optional(id);
+    this.writable();
+    if (!create) this.requireAttachable(await this.getOwner(id), await this.schema());
+    await this.register();
+    const schema = this.policy = await this.schema(); const item = create ? await this.optional(id) : await this.getOwner(id);
     if (item !== undefined) {
       if (create && item.hypothesis_record !== JSON.stringify({ kind: 'investigation', id, title })) throw new HypothesisError('conflict', 'Investigation source does not match this intent', 'Inspect the native investigation or use a new operation identity');
       return this.mutate(item.id, () => undefined, undefined, true, item);
     }
-    requireInput(create, 'The selected native investigation does not exist');
     if ((await readHistorySnapshot(getHistoryPath(this.options.workspace, id), id)).raw !== null) throw new HypothesisError('conflict', 'The investigation identity was deleted', 'Restore the native investigation through pm or use a new operation identity');
     this.expected({ version: 1, revision: 0, hypotheses: [], observations: [] });
     await this.boundary('record-read'); await this.boundary('plan-ready'); await this.boundary('owner-read'); await this.boundary('admission-ready');

@@ -9,6 +9,7 @@ test('help explains every option and names the ones that a command needs', async
   const needed: Record<string, string[]> = {};
   for (const { command, arguments: args = [] } of ext.activation.registrations.commands) {
     const { flags } = ext.assertFlags({ targetCommand: command });
+    if (command === 'hypothesis matrix') assert.match(flags.find(flag => flag.long === '--budget')?.description ?? '', /default 10000 for matrix/);
     needed[command.replace('hypothesis ', '')] = flags.filter(flag => flag.required).map(flag => flag.long!.slice(2));
     for (const { name, description = '' } of [...args, ...flags.map(flag => ({ name: flag.long!, description: flag.description }))]) {
       assert.match(description, /^\S+[ ,].{8,}/, `${command}: ${name} needs an explanation`);
