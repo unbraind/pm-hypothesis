@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { activateExtensionForTest, decodeToon } from '@unbrained/pm-cli/sdk/testing';
 import type { CommandHandlerContext } from '@unbrained/pm-cli/sdk/authoring';
 import hypothesis, { observe, open, show } from '../index.ts';
@@ -92,6 +92,19 @@ test('missing investigation commands distinguish unknown and deleted targets', a
     await assert.rejects(runCommand('show', { ...ctx, args: [id], options: {} }), remedy);
     await assert.rejects(runCommand('open', { ...ctx, args: ['Attach'], options: { item: id } }), remedy);
   }
+  const damaged = 'hyp-damaged';
+  await f.client.schemaAddField('hypothesis_record', { type: 'number' });
+  const create = { id: damaged, type: 'Issue', title: 'Damaged investigation', createMode: 'progressive' as const, hypothesisRecord: 42 };
+  await f.client.create(create);
+  const document = join(f.workspace, 'issues', `${damaged}.toon`);
+  await writeFile(document, (await readFile(document, 'utf8')).replace('hypothesis_record: 42', 'hypothesis_record: "bad type"'));
+  await assert.rejects(show(damaged, f.options), { code: 'schema' });
+
+  const unavailable = join(f.root, 'file');
+  await writeFile(unavailable, 'Not a directory');
+  const broken = { command: 'hypothesis open', pm_root: unavailable, args: ['Attach'], options: { item: 'absent' }, global: { author: 'fixture' } } as CommandHandlerContext;
+  await assert.rejects(open('Attach', { ...f.options, workspace: unavailable, item: 'absent' }), { code: 'sdk', message: 'Investigation SDK operation failed' });
+  await assert.rejects(runCommand('open', broken), /hypothesis sdk: Investigation SDK operation failed/);
 });
 
 test('stdio MCP opens investigations and reads past deleted sources', async t => {

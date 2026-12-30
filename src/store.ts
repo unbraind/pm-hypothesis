@@ -239,17 +239,25 @@ export class Store {
       }
       await this.boundary('complete'); return { id: item.id, value };
     } catch (error) {
-      if (error instanceof HypothesisError && ['missing', 'invalid', 'schema'].includes(error.code) && this.intent !== undefined) {
-        const intent = digest([id, this.intent]); const pending = (await new Attempts(this.options.workspace, id).read()).some(attempt => attempt.intent === intent && attempt.status === 'planned');
-        if (pending) throw new HypothesisError('conflict', 'The current target no longer supports the interrupted intent', 'Inspect the current owner and sources; repair the conflicting edit or choose a different intent');
-      }
-      throw error;
+      return this.refuseMutation(id, error);
     }
+  }
+  /** Keep interrupted writes distinguishable from fresh input refusals. */
+  private async refuseMutation(id: string, error: unknown): Promise<never> {
+    if (error instanceof HypothesisError && ['missing', 'invalid', 'schema'].includes(error.code) && this.intent !== undefined) {
+      const intent = digest([id, this.intent]); const pending = (await new Attempts(this.options.workspace, id).read()).some(attempt => attempt.intent === intent && attempt.status === 'planned');
+      if (pending) throw new HypothesisError('conflict', 'The current target no longer supports the interrupted intent', 'Inspect the current owner and sources; repair the conflicting edit or choose a different intent');
+    }
+    throw error;
   }
   /** Create the investigation and its initial envelope in one native SDK creation. */
   async initialize(id: string, title: string, create: boolean): Promise<{ id: string }> {
     this.writable();
-    if (!create) this.requireAttachable(await this.getOwner(id), await this.schema());
+    if (!create) {
+      const owner = await this.getOwner(id);
+      try { this.requireAttachable(owner, await this.schema()); }
+      catch (error) { return this.refuseMutation(owner.id, error); }
+    }
     await this.register();
     const schema = this.policy = await this.schema(); const item = create ? await this.optional(id) : await this.getOwner(id);
     if (item !== undefined) {
