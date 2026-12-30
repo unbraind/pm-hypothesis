@@ -43,7 +43,12 @@ for (const seed of [20261026, 1597, 5006]) test(`admission state machine seed ${
       const packet = await resumePacket(f.investigation, f.options); assert.ok(packet.estimatedTokens <= 1500);
       for (const row of packet.rows) { if (row.kind === 'next') assert.deepEqual(row.request, referenceRequest(expected)); if (row.kind === 'witness') assert.ok(!bad.has(row.observation)); }
     }
-    const items = (await f.client.listAllComplete()).items; assert.deepEqual(items.map(item => item.id).sort(), [f.investigation, ...[...sources].filter(([, source]) => registered.has(source.type)).map(([id]) => id)].sort());
+    if ([...sources.values()].some(source => !registered.has(source.type))) {
+      // Since pm 2026.12.30 a list with items of an unknown type is refused; before, it left them out.
+      await assert.rejects(f.client.listAllComplete(), { code: 'list_source_incomplete' });
+      return;
+    }
+    const items = (await f.client.listAllComplete()).items; assert.deepEqual(items.map(item => item.id).sort(), [f.investigation, ...sources.keys()].sort());
     for (const native of items.filter(item => item.id !== f.investigation)) { const source = sources.get(native.id)!; assert.equal(native.type, source.type); assert.equal(native.status, source.status); assert.equal(native.parent, f.investigation); }
   };
   /** Every refusal is checked against the complete peer-only durable checkpoint. */
