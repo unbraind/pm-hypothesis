@@ -61,3 +61,48 @@ Optional evidence citations are retained as provenance with a host-availability 
 ## Backend boundary
 
 The SDK exposes host-bound reads and a workspace transaction service, but the item mutation helper takes a filesystem tracker root and lock-held field match. That SDK gap prevents an honest claim of conditional Postgres/MCP mutation conformance. This package certifies filesystem trackers with and without Git, supports injected host read clients, and never bypasses SDK history or writes raw storage. Remote mutation certification must wait for the host's authoritative conditional item capability; the package must refuse unsupported transports before effects when such transports are supplied. No remote backend is accessed by this implementation or its proofs.
+
+## SDK API
+
+The named exports have no CLI subprocess dependency:
+
+```ts
+import { matrix, nextRequest, resumePacket, observe } from 'pm-hypothesis';
+
+const options = { workspace: '.agents/pm', author: 'investigator' };
+const table = await matrix('incident-id', { ...options, budget: 1000 });
+const request = await nextRequest('incident-id', options);
+const handoff = await resumePacket('incident-id', { ...options, budget: 1500 });
+const fact = await observe('incident-id', 'install', 'success', {
+  ...options,
+  how: 'Public CI step metadata',
+  expectedRevision: table.revision,
+  operationId: 'public-run-install-step',
+});
+await observe('incident-id', '', '', { ...options, withdraw: fact.observation });
+```
+
+`show(id, options)` returns the complete matrix, observations and conclusion without packet omissions. `open(title, options & { item? })`, `add(id, statement, predictions, options)` and `conclude(id, cause, reason, options & { acceptViable? })` are also exported. `Prediction`, `Observation`, `MatrixRow`, `Request`, `Packet`, `ResumeRow`, `SourceIssue` and option types are public. Every read loads the complete atomic investigation field; packets distinguish source completeness from output omission. Callers may inject a real `PmClient` via `client` to reuse host reads. `HypothesisError` includes a code and remedy; CLI adapters convert SDK failures into safe refusals without private diagnostic paths.
+
+## Evidence and verification
+
+The [public incident proof](docs/real-data.md) reconstructs a failed public fleet CI run with five explanations and ten admitted observations. It reports every matrix, per-fact eliminations, the next-request sequence, resume tokens, full native-record transcript bytes/4 and calls. The measured packet is **1,397 estimated tokens** with five omitted rows, versus **37,913 UTF-8 bytes / 9,479 estimated tokens** for the full native-record transcript. It includes every survivor and at least one witness for each eliminated explanation. The proof used one GitHub read and 56 in-process SDK/API calls. Only public `gh run view` output is used. The scratch tracker is removed, and normal test fixtures are synthetic.
+
+```sh
+npm run release:check
+bun run release:check
+npm run test:real-data
+npm run test:revert
+```
+
+Gates enforce all four coverage dimensions at 100%, complete source inventory, docstrings on every source declaration, zero jscpd duplication, fleet ESLint, production audit, allowlisted package contents, generated changelog and attested release workflow.
+
+Exit codes: **0** success (bounded omissions remain explicit), **2** invalid input, schema, absent observation, budget, unresolved alternatives or SDK refusal, **3** changed owner/source/schema revision, bounded source-lock contention, or `declaration_mismatch` (with both declaration digests). No command executes a proposed evidence request.
+
+Replays compare canonical declarations rather than ids alone; a byte tie-break distinguishes Unicode keys that collate equally. Once package fields are installed, opening context preserves native type removals instead of silently repairing schema. All SDK and JSON/TOON data fields remain exact; serialization escapes terminal controls reversibly. Native item titles are display labels. Recovery records superseded attempts in the package runtime cache through SDK primitives and plans against current item/schema preconditions. The SDK journal-management gap is tracked by pm-cli#1597; no journal is deleted or blindly replayed.
+
+Text inputs must be well-formed Unicode (at most 8,192 UTF-16 code units). Malformed surrogate sequences refuse before admission because the native TOON transport cannot encode them. Valid Unicode is preserved without normalization.
+
+GitHub issue sync uses `changelog:automation` to run the same full generation
+policy that the package changelog check verifies. Reusable workflow defaults
+therefore cannot add a different pending-release policy to this caller.

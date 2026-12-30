@@ -46,7 +46,7 @@ const OPTIONS = {
   cause: 'Id of the hypothesis chosen as the cause; pm hypothesis matrix lists them',
   reason: 'Why this cause is concluded',
   'accept-viable': 'Id of another hypothesis that stays viable or unknown; repeat it for each, needed with such alternatives',
-  budget: 'Most tokens of the answer, 1 to 1000000; default 1000 for matrix and 1500 for resume',
+  budget: 'Most tokens of the answer, 1 to 1000000; default 10000 for matrix and 1500 for resume',
 } as const;
 /** What each switch does. */
 const SWITCHES = {

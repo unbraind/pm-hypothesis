@@ -8,7 +8,8 @@ import type { Conclusion, Investigation, ObserveOptions, Observation, Options, P
 /** Open or attach a revisioned investigation, with deterministic replay identity. */
 export async function open(title: string, options: Options & { item?: string }) {
   options = { ...options };
-  data(title); const store = new Store(options, ['open', options.item === undefined ? title : 'attachment', options.operationId]); await store.register();
+  data(title); const store = new Store(options, ['open', options.item === undefined ? title : 'attachment', options.operationId]);
+  store.writable();
   const prefix = (await readSettings(options.workspace)).id_prefix;
   requireInput(typeof prefix === 'string', 'Tracker prefix is missing');
   const id = options.item ?? `${prefix.replace(/-$/, '')}-inv-${digest([title, options.operationId])}`;
