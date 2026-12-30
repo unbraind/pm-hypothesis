@@ -6,6 +6,10 @@
 
 - Run the Bun gate of CI Deep at quick depth ([pm-hypothesis-quick-bun-gate](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/issues/pm-hypothesis-quick-bun-gate.toon))
 
+### Other
+
+- Make the first pm-hypothesis investigation reproducible ([pm-hypothesis-first-use](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/tasks/pm-hypothesis-first-use.toon))
+
 ### Dependencies
 
 - Bump the pm-toolchain group with 3 updates ([#149](https://github.com/unbraind/pm-hypothesis/pull/149))
