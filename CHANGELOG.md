@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027.1.1 - 2027-01-01
+
+### Dependencies
+
+- Bump jscpd ([#156](https://github.com/unbraind/pm-hypothesis/pull/156))
+- Bump minimatch from 11.0.12 to 11.0.31 ([#155](https://github.com/unbraind/pm-hypothesis/pull/155))
+
 ## 2026.12.31 - 2026-12-31
 
 ### Dependencies
