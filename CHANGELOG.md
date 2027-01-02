@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- Name pm 2026.11.23 as the oldest supported version ([pm-hypothesis-minimum-pm](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/issues/pm-hypothesis-minimum-pm.toon))
+
 ### Security
 
 - Use a patched glob in the coverage tool ([pm-hypothesis-glob-15](https://github.com/unbraind/pm-hypothesis/blob/main/.agents/pm/chores/pm-hypothesis-glob-15.toon))

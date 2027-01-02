@@ -7,7 +7,7 @@ Run any checks through your project's approved procedure.
 
 ## Install
 
-You need Node.js 22.18+ and pm 2026.11.15+. Start in a plain directory or Git repository.
+You need Node.js 22.18+ and pm 2026.11.23+. Start in a plain directory or Git repository.
 
 ```sh
 npm install pm-hypothesis @unbrained/pm-cli
